@@ -1,0 +1,26 @@
+name: 'metroeats'
+version: '1.0.0'
+config-version: 2
+
+# Must match the profile name in ~/.dbt/profiles.yml
+profile: 'metroeats'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  metroeats:
+    # Staging: one view per source table. Clean, rename and cast only.
+    staging:
+      +materialized: view
+    # Intermediate: the reshaping (lines joined to orders, driver versions dated).
+    intermediate:
+      +materialized: view
+    # Marts: the star schema that reports and the analytical queries read.
+    marts:
+      +materialized: table

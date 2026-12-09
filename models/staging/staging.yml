@@ -1,0 +1,70 @@
+version: 2
+
+sources:
+  - name: metroeats
+    description: >
+      The MetroEats tables in BigQuery dataset metroeats. orders_3nf and
+      order_lines_3nf are my Milestone 1 third normal form tables; customers,
+      restaurants and menu_items are the raw exports; drivers_feed is a copy of
+      the raw drivers table that plays the role of the daily HR export, so the
+      SCD Type 2 demo can change it without touching the original.
+    # database is left out on purpose: it defaults to the project in profiles.yml.
+    schema: metroeats
+    tables:
+      - name: orders_3nf
+        description: One row per order (2,600).
+      - name: order_lines_3nf
+        description: One row per order line, key (order_id, line_no) (5,008).
+      - name: customers
+        description: One row per customer (200).
+      - name: restaurants
+        description: One row per restaurant location (42).
+      - name: menu_items
+        description: One row per menu item (150).
+      - name: drivers_feed
+        description: One row per driver, current state only (30).
+
+models:
+  - name: stg_orders
+    description: One row per order header, status and payment method standardized by case.
+    columns:
+      - name: order_id
+        description: Natural key of the order.
+        data_tests:
+          - unique:
+              description: >
+                Every order line is joined to its header on order_id in
+                int_order_lines_enriched. If an order_id appeared twice here, each
+                of its lines would be copied once per duplicate, and net_amount in
+                fct_order_line (and so every revenue total) would be inflated with
+                no error from BigQuery.
+          - not_null:
+              description: >
+                A line whose header has no order_id can never be joined, so its
+                revenue would silently drop out of fct_order_line.
+
+  - name: stg_order_lines
+    description: One row per order line. quantity_raw still holds the 99 code.
+
+  - name: stg_customers
+    description: One row per customer from the raw customers table.
+    columns:
+      - name: customer_id
+        description: Natural key of the customer.
+        data_tests:
+          - unique:
+              description: >
+                dim_customer numbers one surrogate key per row here. A repeated
+                customer_id would give that customer two keys, the fact join on
+                customer_id would match both, and every one of their order lines
+                would be counted twice in customer revenue and in the top customer
+                ranking.
+
+  - name: stg_restaurants
+    description: One row per restaurant location, names, cuisine and is_active cleaned.
+
+  - name: stg_menu_items
+    description: One row per menu item with the clean category from menu_items.
+
+  - name: stg_drivers
+    description: One row per driver, current state, casing fixed before the snapshot reads it.

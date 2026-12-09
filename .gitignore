@@ -1,0 +1,8 @@
+target/
+dbt_packages/
+logs/
+.user.yml
+*.json
+!package-lock.json
+profiles.yml
+.venv/

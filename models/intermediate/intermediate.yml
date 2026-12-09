@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: int_order_lines_enriched
+    description: >
+      One row per order line with its order header attached. Applies the
+      Milestone 1 rules once: quantity 99 becomes NULL (missing) and the line's
+      money columns become NULL; a NULL discount counts as no discount.
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+      - name: is_quantity_missing
+        description: TRUE where quantity was coded 99 (62 lines in the raw file).
+
+  - name: int_driver_versions
+    description: >
+      The snap_drivers snapshot turned into business-dated versions. The first
+      version of each driver starts at the earliest evidence (hire_date or first
+      order date, whichever is earlier); later versions start on the date the
+      snapshot saw the change. expiration_date is the day before the next version,
+      or 9999-12-31 for the current one.

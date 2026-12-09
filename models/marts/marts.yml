@@ -1,0 +1,208 @@
+version: 2
+
+models:
+  - name: fct_order_line
+    description: >
+      Grain: one row per item line on one customer order (5,008 rows).
+      Measures: quantity, gross_amount, discount_amount, net_amount and line_count
+      are fully additive. unit_price is non-additive. Money columns are NULL on the
+      lines where quantity was coded 99.
+    columns:
+      - name: order_line_id
+        description: order_id and line_no joined into one key, used to test the grain.
+        data_tests:
+          - unique:
+              description: >
+                This is the fan-out check for the whole star. If the as-of join to
+                dim_driver matched two versions of one driver (overlapping dates),
+                that line would appear twice and SUM(net_amount) would count its
+                revenue twice in every report by region, cuisine or month.
+          - not_null:
+              description: The grain key must exist on every row or the unique test above proves nothing.
+      - name: order_id
+        description: Degenerate dimension (DD). The order number, with no table of its own.
+      - name: line_no
+        description: Degenerate dimension (DD). Line number inside the order.
+      - name: driver_key
+        description: Driver version valid on the order date (SCD Type 2 as-of join).
+        data_tests:
+          - not_null:
+              description: >
+                A NULL here means the as-of join found no driver version for the
+                order date. That is exactly what would happen to the 714 orders
+                dated before the driver's hire_date if the first version started on
+                hire_date. Those lines would vanish from every driver and region
+                report, and South would lose the most (219 delivered orders).
+          - relationships:
+              description: >
+                Every driver_key must exist in dim_driver. An orphan key means an
+                inner join from the fact to dim_driver drops the line, so delivered
+                orders by region would not add up to the delivered order total.
+              arguments:
+                to: ref('dim_driver')
+                field: driver_key
+      - name: customer_key
+        data_tests:
+          - not_null:
+              description: >
+                A line with no customer falls out of customer revenue and the top
+                customer ranking, so a loyalty campaign list would be missing spend.
+          - relationships:
+              description: >
+                An orphan customer_key would make the line disappear from any query
+                that joins dim_customer to filter by city or state, so geographic
+                revenue would be understated against the company total.
+              arguments:
+                to: ref('dim_customer')
+                field: customer_key
+      - name: item_key
+        data_tests:
+          - not_null:
+              description: >
+                Without the item, the line has no category, and revenue by category
+                (the question most hurt by the quantity 99 code) would not add up.
+      - name: date_key
+        data_tests:
+          - not_null:
+              description: >
+                Unparseable dates go to the Unknown row (-1), never to NULL, so the
+                monthly running total always reconciles to total revenue.
+      - name: order_status
+        description: Degenerate attribute, standardized by case in staging.
+        data_tests:
+          - accepted_values:
+              description: >
+                Every revenue query filters order_status = 'Delivered'. In the raw
+                file the status had 5 spellings for 2 values. If a new spelling such
+                as 'DELIVERED' slipped through, those orders would silently be left
+                out of delivered revenue instead of causing an error.
+              arguments:
+                values: ['Delivered', 'Cancelled']
+      - name: payment_method
+        description: Degenerate attribute, standardized to lower case in staging.
+        data_tests:
+          - accepted_values:
+              description: >
+                The raw file had 5 spellings for 3 methods ('PayPal' and 'paypal').
+                Another spelling would split tipping by payment method into an extra
+                group and make each real method look smaller.
+              arguments:
+                values: ['card', 'paypal', 'apple_pay']
+
+  - name: fct_order
+    description: >
+      Grain: one row per customer order (2,600 rows). Holds tip_amount, which only
+      exists once per order. line_count, item_quantity, order_net_amount and
+      tip_amount are fully additive across orders.
+    columns:
+      - name: order_id
+        description: Degenerate dimension (DD) and primary key of this fact.
+        data_tests:
+          - unique:
+              description: >
+                tip_amount is stored once per order. A repeated order_id would count
+                that tip twice, the same double counting that turned $6,587.50 of
+                tips into $12,702.50 on the flat line table in Milestone 1.
+
+  - name: dim_customer
+    description: One row per customer, Type 1, city and state flattened in.
+    columns:
+      - name: customer_key
+        description: Surrogate key.
+        data_tests:
+          - unique:
+              description: >
+                The fact stores this key. If two customers shared a key, a join from
+                the fact would attach each line to two customers and double revenue
+                by city and loyalty tier.
+          - not_null:
+              description: A NULL surrogate key can never be matched, so that customer's lines would have no customer.
+      - name: customer_id
+        description: Natural key from the source.
+
+  - name: dim_restaurant
+    description: One row per restaurant location, Type 1, brand flattened in.
+    columns:
+      - name: restaurant_key
+        description: Surrogate key.
+        data_tests:
+          - unique:
+              description: >
+                A duplicated key would double every line of that restaurant in the
+                restaurant ranking within its city, pushing it up the list.
+          - not_null
+      - name: cuisine
+        data_tests:
+          - accepted_values:
+              description: >
+                Profiling found an 11th cuisine, a lowercase 'sushi'. If the cleaning
+                in staging stopped working, Sushi revenue would be split into two
+                rows and Sushi would drop in the cuisine ranking.
+              arguments:
+                values: ['Pizza', 'Sushi', 'Salads', 'Thai', 'BBQ', 'Ramen', 'Mexican', 'Indian', 'Vegan', 'Burgers']
+
+  - name: dim_item
+    description: One row per menu item, Type 1.
+    columns:
+      - name: item_key
+        description: Surrogate key.
+        data_tests:
+          - unique
+          - not_null
+      - name: item_category
+        data_tests:
+          - accepted_values:
+              description: >
+                The orders extract had 15 spellings of 5 categories. Any value outside
+                these five would show up as a sixth category on a dashboard and take
+                revenue away from the real one.
+              arguments:
+                values: ['Appetizer', 'Entree', 'Side', 'Dessert', 'Drink']
+
+  - name: dim_driver
+    description: One row per driver version, SCD Type 2 on region, status and vehicle_type.
+    columns:
+      - name: driver_key
+        description: Surrogate key, one per driver version.
+        data_tests:
+          - unique:
+              description: >
+                Two versions sharing a key would make the fact join return both, and
+                that driver's deliveries would be counted twice by region.
+          - not_null
+      - name: driver_id
+        description: Natural key. Repeats once per version, so it is not unique here.
+        data_tests:
+          - not_null
+      - name: status
+        data_tests:
+          - accepted_values:
+              description: >
+                Milestone 2 query A7 measured the share of deliveries by inactive
+                drivers. A third spelling of status would make that share look
+                smaller than it is.
+              arguments:
+                values: ['Active', 'Inactive']
+      - name: expiration_date
+        description: 9999-12-31 for the open (current) version.
+        data_tests:
+          - not_null
+
+  - name: dim_date
+    description: One row per calendar day plus an Unknown row (-1).
+    columns:
+      - name: date_key
+        data_tests:
+          - unique:
+              description: >
+                A repeated day would double every order on that day in the monthly
+                running total and the moving average.
+          - not_null
+
+  - name: dim_time
+    description: One row per hour of the day.
+    columns:
+      - name: time_key
+        data_tests:
+          - unique
+          - not_null
