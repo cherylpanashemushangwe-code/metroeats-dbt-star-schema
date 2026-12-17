@@ -1,0 +1,104 @@
+relationship 60779956-b402-4a97-9545-4e641c78ec6f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customer.signup_date
+	toColumn: LocalDateTable_6f779ed1-8ad9-4c3f-9915-4974ddaf10cf.Date
+
+relationship 8b64fb7c-dd69-44e5-8615-a8e81f756175
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_customer.row_updated_at
+	toColumn: LocalDateTable_fe8d8271-ab9f-4b32-86e4-883984a8a004.Date
+
+relationship e01b6459-d0fa-4362-9764-de9ace16ad82
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.full_date
+	toColumn: LocalDateTable_58d83780-86ed-4278-b306-0a5987b9cd4d.Date
+
+relationship 80b9f749-d388-4d4e-8cd6-9dfd639abced
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_date.month_start_date
+	toColumn: LocalDateTable_e538cd3f-ece7-4ed1-b38d-98a3692f0d6d.Date
+
+relationship 9e539997-6883-47a9-93f2-eafcff20c6c5
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_driver.hire_date
+	toColumn: LocalDateTable_06b0df6f-d87f-492d-8be6-49cfe99a0ef6.Date
+
+relationship 57708047-fa7d-40b6-a425-3207fa6a02ba
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_driver.first_order_date
+	toColumn: LocalDateTable_27aafa41-9f5e-45bd-abf0-853cb0d69de9.Date
+
+relationship 8f90b8cd-1e2c-44f5-a417-21007e43388d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_driver.effective_date
+	toColumn: LocalDateTable_85bbc3a7-4b9f-4c19-bcb8-b495b96dd21a.Date
+
+relationship e10ab5b9-93d6-4635-881d-16f0d1bdb2ac
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_driver.expiration_date
+	toColumn: LocalDateTable_29da6612-657f-4feb-93c5-9d20672a5481.Date
+
+relationship 28022278-8fdd-4007-8e38-ac51990e346f
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_item.row_updated_at
+	toColumn: LocalDateTable_fbfbb93d-9ac8-4b63-b6ef-a3bf1e50d3c3.Date
+
+relationship d45df79b-4508-441f-b9b0-bf9b3df9205c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_restaurant.row_updated_at
+	toColumn: LocalDateTable_70d92496-2b51-45f2-bfbf-245c6604e371.Date
+
+relationship ef5ef98e-27d8-4fc1-b88c-73adfb0457c4
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_order.order_datetime
+	toColumn: LocalDateTable_747a197a-a534-4e27-bcb9-9a10615f64eb.Date
+
+relationship 5f29f5ec-3c3d-4fbc-8f5b-f82874d77585
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fct_order_line.order_datetime
+	toColumn: LocalDateTable_2c16e4db-c2a4-4912-9323-97c2a6df99ea.Date
+
+relationship AutoDetected_9d8269ca-f7cc-47ef-8664-e11ad76d3cf4
+	fromColumn: fct_order.customer_key
+	toColumn: dim_customer.customer_key
+
+relationship AutoDetected_82cd7499-529b-48af-bd46-6a8b94718a21
+	fromColumn: fct_order_line.customer_key
+	toColumn: dim_customer.customer_key
+
+relationship AutoDetected_bde2d193-10fc-4812-9209-aeefb63323fa
+	fromColumn: fct_order.date_key
+	toColumn: dim_date.date_key
+
+relationship AutoDetected_a82d7e66-2d5f-4a2d-8f01-807336b858a9
+	fromColumn: fct_order_line.date_key
+	toColumn: dim_date.date_key
+
+relationship AutoDetected_9b31d9a8-c4a0-4314-81ef-3bbe21ee1a22
+	fromColumn: fct_order.driver_key
+	toColumn: dim_driver.driver_key
+
+relationship AutoDetected_78157366-6761-4742-b752-87687240bd4a
+	fromColumn: fct_order_line.driver_key
+	toColumn: dim_driver.driver_key
+
+relationship AutoDetected_ba8e2f4b-8cf9-431f-a5f7-2480a7b1caa3
+	fromColumn: fct_order_line.item_key
+	toColumn: dim_item.item_key
+
+relationship AutoDetected_5b341b13-b519-4adc-8b66-39784a8b2993
+	fromColumn: fct_order.restaurant_key
+	toColumn: dim_restaurant.restaurant_key
+
+relationship AutoDetected_bc6ff13d-87ee-41c6-99c8-11494f5a0ea3
+	fromColumn: fct_order_line.restaurant_key
+	toColumn: dim_restaurant.restaurant_key
+
+relationship AutoDetected_153110c8-b782-4823-93ab-8097342222e1
+	fromColumn: fct_order.time_key
+	toColumn: dim_time.time_key
+
+relationship AutoDetected_10a340e5-7ef8-4693-8def-feeae25aa224
+	fromColumn: fct_order_line.time_key
+	toColumn: dim_time.time_key
+

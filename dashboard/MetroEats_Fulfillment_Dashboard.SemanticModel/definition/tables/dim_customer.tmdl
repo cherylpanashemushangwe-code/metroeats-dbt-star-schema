@@ -1,0 +1,143 @@
+table dim_customer
+	lineageTag: bdc4531b-0b8b-4be7-b866-6205c7ae4de3
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4339741e-c515-4387-83e6-d2f2e39d54e8
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 7675edd3-a662-455e-8078-e8d7f7f7deed
+		summarizeBy: sum
+		sourceColumn: customer_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_name
+		dataType: string
+		lineageTag: 9af7f83c-d477-49c5-b324-d3b50fa3abfb
+		summarizeBy: none
+		sourceColumn: first_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_name
+		dataType: string
+		lineageTag: 202d306e-a551-4dd2-b7ec-481d4a1cd9a9
+		summarizeBy: none
+		sourceColumn: last_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: b677f95b-b372-4260-a0d8-94d285f993f3
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column email
+		dataType: string
+		lineageTag: 9d2aa1f2-0072-4fe0-894f-f4a4b20baea8
+		summarizeBy: none
+		sourceColumn: email
+
+		annotation SummarizationSetBy = Automatic
+
+	column phone
+		dataType: string
+		lineageTag: c672250c-50dc-465a-b142-779487326c1e
+		summarizeBy: none
+		sourceColumn: phone
+
+		annotation SummarizationSetBy = Automatic
+
+	column zip
+		dataType: string
+		lineageTag: 73dd9fe9-2d10-4205-9c85-10c175544f2f
+		summarizeBy: none
+		sourceColumn: zip
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: ffa02d87-7579-480c-85df-00e45c172a09
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 995b163a-c342-41d8-a7bc-9d45d409cbb4
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column loyalty_tier
+		dataType: string
+		lineageTag: 133b728a-bd57-49ba-a7f4-7ac709720c97
+		summarizeBy: none
+		sourceColumn: loyalty_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column signup_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: ce11cd81-b75c-419e-8442-a8aac4c6f1bf
+		summarizeBy: none
+		sourceColumn: signup_date
+
+		variation Variation
+			isDefault
+			relationship: 60779956-b402-4a97-9545-4e641c78ec6f
+			defaultHierarchy: LocalDateTable_6f779ed1-8ad9-4c3f-9915-4974ddaf10cf.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_contactable
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1c3b66cb-a7eb-46c9-9529-77c237545ff8
+		summarizeBy: none
+		sourceColumn: is_contactable
+
+		annotation SummarizationSetBy = Automatic
+
+	column row_updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ced95c46-8742-4a05-a44b-3400ef08c882
+		summarizeBy: none
+		sourceColumn: row_updated_at
+
+		variation Variation
+			isDefault
+			relationship: 8b64fb7c-dd69-44e5-8615-a8e81f756175
+			defaultHierarchy: LocalDateTable_fe8d8271-ab9f-4b32-86e4-883984a8a004.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_customer = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"normalization-lab_Database" = Source{[Name="normalization-lab",Kind="Database"]}[Data],
+				    metroeats_dw_Schema = #"normalization-lab_Database"{[Name="metroeats_dw",Kind="Schema"]}[Data],
+				    dim_customer_Table = metroeats_dw_Schema{[Name="dim_customer",Kind="Table"]}[Data]
+				in
+				    dim_customer_Table
+

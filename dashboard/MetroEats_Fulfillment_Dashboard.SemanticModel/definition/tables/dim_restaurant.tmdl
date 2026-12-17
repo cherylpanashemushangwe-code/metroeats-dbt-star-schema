@@ -1,0 +1,115 @@
+table dim_restaurant
+	lineageTag: 99dc2df8-9e17-4eab-9297-ed39db78593b
+
+	column restaurant_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a962f8b5-2921-4c15-ad34-d8a265c3c953
+		summarizeBy: none
+		sourceColumn: restaurant_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column restaurant_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 0feac18a-02f4-404c-b85d-2fdf81aaad34
+		summarizeBy: sum
+		sourceColumn: restaurant_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column restaurant_name
+		dataType: string
+		lineageTag: 959824df-8c42-4329-8e64-c66e2ac7473d
+		summarizeBy: none
+		sourceColumn: restaurant_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column brand_name
+		dataType: string
+		lineageTag: 513c5361-4e3d-45c8-a60a-bafd3fca43d7
+		summarizeBy: none
+		sourceColumn: brand_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column cuisine
+		dataType: string
+		lineageTag: 50daa921-28d1-4df5-ba23-7a3ca57e502d
+		summarizeBy: none
+		sourceColumn: cuisine
+
+		annotation SummarizationSetBy = Automatic
+
+	column zip
+		dataType: string
+		lineageTag: 8b6223ba-bb02-4b02-b6ff-cf398f4dee31
+		summarizeBy: none
+		sourceColumn: zip
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 174d5ff6-50d3-4ec4-9eeb-2cfe482f901e
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 8ba4eea1-08d6-46c6-964a-5b97c414cd40
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column commission_rate
+		dataType: double
+		lineageTag: aa024fc9-e50a-48b8-8e26-baf46e11a6d4
+		summarizeBy: sum
+		sourceColumn: commission_rate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_active
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4a0c592f-c757-4d1e-9e1c-c50e6508ac99
+		summarizeBy: none
+		sourceColumn: is_active
+
+		annotation SummarizationSetBy = Automatic
+
+	column row_updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 10012fc0-1e31-43c8-8fa7-57e37b6bda5e
+		summarizeBy: none
+		sourceColumn: row_updated_at
+
+		variation Variation
+			isDefault
+			relationship: d45df79b-4508-441f-b9b0-bf9b3df9205c
+			defaultHierarchy: LocalDateTable_70d92496-2b51-45f2-bfbf-245c6604e371.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_restaurant = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"normalization-lab_Database" = Source{[Name="normalization-lab",Kind="Database"]}[Data],
+				    metroeats_dw_Schema = #"normalization-lab_Database"{[Name="metroeats_dw",Kind="Schema"]}[Data],
+				    dim_restaurant_Table = metroeats_dw_Schema{[Name="dim_restaurant",Kind="Table"]}[Data]
+				in
+				    dim_restaurant_Table
+
+	annotation PBI_ResultType = Table
+

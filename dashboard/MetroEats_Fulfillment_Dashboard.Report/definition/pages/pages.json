@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "p1_health",
+    "p2_revenue",
+    "p3_drivers",
+    "p4_loyalty",
+    "p5_checks"
+  ],
+  "activePageName": "p1_health"
+}

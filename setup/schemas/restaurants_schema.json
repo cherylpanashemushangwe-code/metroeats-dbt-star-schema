@@ -1,0 +1,10 @@
+[
+  {"name": "restaurant_id", "type": "INTEGER", "mode": "NULLABLE"},
+  {"name": "restaurant_name", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "cuisine", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "zip", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "city", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "state", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "commission_rate", "type": "NUMERIC", "mode": "NULLABLE"},
+  {"name": "is_active", "type": "INTEGER", "mode": "NULLABLE"}
+]

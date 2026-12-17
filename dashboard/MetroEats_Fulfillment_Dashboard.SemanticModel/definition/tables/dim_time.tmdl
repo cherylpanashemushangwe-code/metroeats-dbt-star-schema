@@ -1,0 +1,68 @@
+table dim_time
+	lineageTag: adea7b97-c686-4f25-a648-0c27a221c4ba
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c7448011-5c03-49bd-b5ee-86ad345c61f8
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour_of_day
+		dataType: int64
+		formatString: 0
+		lineageTag: eb04a949-d503-449a-a751-284fb0184794
+		summarizeBy: sum
+		sourceColumn: hour_of_day
+
+		annotation SummarizationSetBy = Automatic
+
+	column hour_label
+		dataType: string
+		lineageTag: 9c441e73-3acc-4f27-b607-9017656b8328
+		summarizeBy: none
+		sourceColumn: hour_label
+
+		annotation SummarizationSetBy = Automatic
+
+	column daypart
+		dataType: string
+		lineageTag: 3d8acc13-88ea-4e6e-834f-37aa922d7d5e
+		summarizeBy: none
+		sourceColumn: daypart
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late_night
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3a9d25db-99e9-4f35-b7c5-15ded0bb4880
+		summarizeBy: none
+		sourceColumn: is_late_night
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_meal_peak
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b950b942-cbfb-4aef-a8fb-3a85e4804e1a
+		summarizeBy: none
+		sourceColumn: is_meal_peak
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_time = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"normalization-lab_Database" = Source{[Name="normalization-lab",Kind="Database"]}[Data],
+				    metroeats_dw_Schema = #"normalization-lab_Database"{[Name="metroeats_dw",Kind="Schema"]}[Data],
+				    dim_time_Table = metroeats_dw_Schema{[Name="dim_time",Kind="Table"]}[Data]
+				in
+				    dim_time_Table
+
+	annotation PBI_ResultType = Table
+

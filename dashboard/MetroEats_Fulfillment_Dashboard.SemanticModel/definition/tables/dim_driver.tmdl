@@ -1,0 +1,164 @@
+table dim_driver
+	lineageTag: 8179897d-14a6-4a4e-a43f-860765bdcbab
+
+	column driver_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 352bc234-e5cf-48a0-8df4-5c678e1da3fb
+		summarizeBy: none
+		sourceColumn: driver_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 36dd668d-b18b-415f-8a11-e6e9d39e4633
+		summarizeBy: sum
+		sourceColumn: driver_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_name
+		dataType: string
+		lineageTag: 83ec1434-456d-419a-aca0-cac14ccf11ca
+		summarizeBy: none
+		sourceColumn: driver_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column vehicle_type
+		dataType: string
+		lineageTag: a862194e-3385-43c7-ba49-d165f9746fe1
+		summarizeBy: none
+		sourceColumn: vehicle_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: f634951a-e632-44d0-9d80-1d5e642edaa8
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column status
+		dataType: string
+		lineageTag: 98edf82f-33b3-4ace-b03e-82984950f544
+		summarizeBy: none
+		sourceColumn: status
+
+		annotation SummarizationSetBy = Automatic
+
+	column hire_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b06828f4-5dbd-4ff7-a36a-7d5f54eec322
+		summarizeBy: none
+		sourceColumn: hire_date
+
+		variation Variation
+			isDefault
+			relationship: 9e539997-6883-47a9-93f2-eafcff20c6c5
+			defaultHierarchy: LocalDateTable_06b0df6f-d87f-492d-8be6-49cfe99a0ef6.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column hire_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 977d8245-de55-4f02-83ca-e7dfcad78143
+		summarizeBy: sum
+		sourceColumn: hire_year
+
+		annotation SummarizationSetBy = Automatic
+
+	column first_order_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 97baab80-2bbf-47db-ada0-96dff70e5e0e
+		summarizeBy: none
+		sourceColumn: first_order_date
+
+		variation Variation
+			isDefault
+			relationship: 57708047-fa7d-40b6-a425-3207fa6a02ba
+			defaultHierarchy: LocalDateTable_27aafa41-9f5e-45bd-abf0-853cb0d69de9.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_hired_after_first_order
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 21e36817-790e-413a-bfb3-c4894c3a103b
+		summarizeBy: none
+		sourceColumn: is_hired_after_first_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column version_no
+		dataType: int64
+		formatString: 0
+		lineageTag: ec0f068f-0eda-4557-bbe4-98a54ff6bd88
+		summarizeBy: sum
+		sourceColumn: version_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column effective_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0b20a086-e0ad-42ee-98dd-f7e3e71d6f99
+		summarizeBy: none
+		sourceColumn: effective_date
+
+		variation Variation
+			isDefault
+			relationship: 8f90b8cd-1e2c-44f5-a417-21007e43388d
+			defaultHierarchy: LocalDateTable_85bbc3a7-4b9f-4c19-bcb8-b495b96dd21a.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column expiration_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 7ddc8108-a3c0-443d-a3b3-6dd348eb40d8
+		summarizeBy: none
+		sourceColumn: expiration_date
+
+		variation Variation
+			isDefault
+			relationship: e10ab5b9-93d6-4635-881d-16f0d1bdb2ac
+			defaultHierarchy: LocalDateTable_29da6612-657f-4feb-93c5-9d20672a5481.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column is_current
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 580920a0-9cc5-45c6-ab8a-baa5320b1fb2
+		summarizeBy: none
+		sourceColumn: is_current
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_driver = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"normalization-lab_Database" = Source{[Name="normalization-lab",Kind="Database"]}[Data],
+				    metroeats_dw_Schema = #"normalization-lab_Database"{[Name="metroeats_dw",Kind="Schema"]}[Data],
+				    dim_driver_Table = metroeats_dw_Schema{[Name="dim_driver",Kind="Table"]}[Data]
+				in
+				    dim_driver_Table
+

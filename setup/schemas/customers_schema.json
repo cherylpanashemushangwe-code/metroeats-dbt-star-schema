@@ -1,0 +1,12 @@
+[
+  {"name": "customer_id", "type": "INTEGER", "mode": "NULLABLE"},
+  {"name": "first_name", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "last_name", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "email", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "phone", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "zip", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "city", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "state", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "loyalty_tier", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "signup_date", "type": "DATE", "mode": "NULLABLE"}
+]

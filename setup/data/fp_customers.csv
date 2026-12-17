@@ -1,0 +1,201 @@
+customer_id,first_name,last_name,email,phone,zip,city,state,loyalty_tier,signup_date
+1,Max,Nguyen,max.nguyen1@example.com,(387) 555-6470,33101,Miami,FL,Bronze,2024-05-18
+2,Mia,Santos,mia.santos2@example.com,(470) 555-2354,94103,San Francisco,CA,Bronze,2024-02-19
+3,Max,Jones,max.jones3@example.com,(563) 555-6393,78701,Austin,TX,Silver,2025-03-25
+4,Ava,Adams,ava.adams4@example.com,,78704,Austin,TX,Bronze,2024-09-28
+5,Jack,Ito,jack.ito5@example.com,(664) 555-2205,78704,Austin,TX,Gold,2024-03-27
+6,Emma,Haddad,emma.haddad6@example.com,,02108,Boston,MA,Gold,2024-10-07
+7,Eli,Lopez,eli.lopez7@example.com,(337) 555-9930,94103,San Francisco,CA,Bronze,2024-08-24
+8,Liam,Evans,liam.evans8@example.com,(388) 555-2978,60601,Chicago,IL,Gold,2025-03-22
+9,Leo,Jones,leo.jones9@example.com,,78704,Austin,TX,Silver,2025-02-05
+10,Lily,Reed,lily.reed10@example.com,(962) 555-8914,78704,Austin,TX,Bronze,2024-02-17
+11,Sean,Haddad,sean.haddad11@example.com,(471) 555-9146,94103,San Francisco,CA,Bronze,2024-03-01
+12,Cole,Kim,cole.kim12@example.com,(600) 555-2651,02108,Boston,MA,Bronze,2024-05-24
+13,Sean,Ortiz,sean.ortiz13@example.com,(680) 555-2229,02108,Boston,MA,Silver,2023-03-11
+14,Eli,Santos,eli.santos14@example.com,,97201,Portland,OR,Silver,2023-02-20
+15,Leo,Jones,leo.jones15@example.com,(533) 555-7898,60601,Chicago,IL,Bronze,2024-08-03
+16,Sofia,Foster,sofia.foster16@example.com,(851) 555-4189,80202,Denver,CO,Bronze,2023-07-23
+17,Sofia,Ward,sofia.ward17@example.com,(561) 555-5225,02108,Boston,MA,Gold,2024-12-08
+18,Sam,Lopez,sam.lopez18@example.com,(251) 555-2185,78701,Austin,TX,Gold,2025-05-03
+19,Max,Reed,max.reed19@example.com,(974) 555-8273,02108,Boston,MA,Gold,2023-09-20
+20,Ava,Ortiz,ava.ortiz20@example.com,(241) 555-3899,33101,Miami,FL,Gold,2024-10-30
+21,Sara,Nguyen,sara.nguyen21@example.com,(319) 555-1662,85001,Phoenix,AZ,Gold,2025-02-20
+22,Jack,Stone,jack.stone22@example.com,(366) 555-6071,78704,Austin,TX,Bronze,2024-01-17
+23,Liam,Ito,liam.ito23@example.com,(530) 555-7654,85001,Phoenix,AZ,Bronze,2024-12-26
+24,Nora,Evans,,(451) 555-1351,80202,Denver,CO,Silver,2025-06-02
+25,Sofia,Diaz,sofia.diaz25@example.com,(369) 555-2763,33101,Miami,FL,Gold,2025-04-15
+26,Eli,Hughes,eli.hughes26@example.com,(268) 555-5415,85001,Phoenix,AZ,Silver,2025-01-27
+27,Ana,Jones,ana.jones27@example.com,(627) 555-6082,02108,Boston,MA,Bronze,2024-08-29
+28,Maya,Kim,maya.kim28@example.com,(369) 555-2341,33101,Miami,FL,Silver,2023-06-27
+29,Lily,Quinn,,(862) 555-8092,78701,Austin,TX,Silver,2023-04-02
+30,Owen,Diaz,owen.diaz30@example.com,,60601,Chicago,IL,Silver,2023-01-24
+31,Maya,Hughes,maya.hughes31@example.com,(382) 555-3728,78704,Austin,TX,Bronze,2023-02-28
+32,Owen,Foster,owen.foster32@example.com,,85001,Phoenix,AZ,Gold,2024-05-15
+33,Ava,Reed,ava.reed33@example.com,(493) 555-1072,78701,Austin,TX,Gold,2025-03-30
+34,Ana,Ward,,(758) 555-9354,33101,Miami,FL,Gold,2024-12-25
+35,Sam,Reed,,(510) 555-8303,78701,Austin,TX,Bronze,2025-01-28
+36,Ana,Ward,ana.ward36@example.com,,78701,Austin,TX,Gold,2024-06-29
+37,Maya,Hughes,maya.hughes37@example.com,(856) 555-9363,33101,Miami,FL,Silver,2025-06-02
+38,Lily,Jones,lily.jones38@example.com,(663) 555-9294,60601,Chicago,IL,Gold,2024-12-20
+39,Liam,Haddad,liam.haddad39@example.com,(429) 555-7492,85001,Phoenix,AZ,Bronze,2024-11-30
+40,Mia,Garcia,mia.garcia40@example.com,(308) 555-7945,60601,Chicago,IL,Gold,2023-10-29
+41,Ryan,Jones,ryan.jones41@example.com,(395) 555-2496,80202,Denver,CO,Gold,2024-04-19
+42,Leo,Ward,leo.ward42@example.com,(233) 555-4623,78704,Austin,TX,Bronze,2023-07-06
+43,Zoe,Vance,zoe.vance43@example.com,(565) 555-2749,94103,San Francisco,CA,Silver,2024-06-25
+44,Eli,Klein,eli.klein44@example.com,(860) 555-8338,60601,Chicago,IL,Bronze,2024-11-19
+45,Eli,Garcia,eli.garcia45@example.com,,80202,Denver,CO,Silver,2024-08-27
+46,Sam,Zhang,sam.zhang46@example.com,(277) 555-4138,97201,Portland,OR,Gold,2024-05-22
+47,Jack,Stone,,,78704,Austin,TX,Silver,2025-05-09
+48,Ana,Patel,ana.patel48@example.com,,60601,Chicago,IL,Bronze,2024-08-10
+49,Owen,Adams,owen.adams49@example.com,(800) 555-2484,97201,Portland,OR,Silver,2023-04-07
+50,Sara,Ortiz,,(862) 555-2107,33101,Miami,FL,Silver,2024-10-14
+51,Zoe,Ortiz,zoe.ortiz51@example.com,(854) 555-9977,80202,Denver,CO,Gold,2023-01-31
+52,Eli,Young,eli.young52@example.com,,60601,Chicago,IL,Bronze,2025-05-12
+53,Lily,Carter,,(811) 555-9702,80202,Denver,CO,Gold,2025-01-11
+54,Nora,Brooks,nora.brooks54@example.com,(335) 555-1256,33101,Miami,FL,Gold,2024-09-10
+55,Leo,Zhang,leo.zhang55@example.com,(945) 555-1196,85001,Phoenix,AZ,Silver,2025-01-03
+56,Ana,Carter,ana.carter56@example.com,(652) 555-2419,02108,Boston,MA,Bronze,2024-01-03
+57,Noah,Ortiz,noah.ortiz57@example.com,(229) 555-6536,98101,Seattle,WA,Bronze,2024-02-09
+58,Emma,Hughes,,(969) 555-9199,98101,Seattle,WA,Bronze,2024-06-09
+59,Sofia,Ito,sofia.ito59@example.com,,80202,Denver,CO,Bronze,2024-01-14
+60,Sean,Evans,sean.evans60@example.com,,78701,Austin,TX,Bronze,2023-12-24
+61,Ryan,Ortiz,ryan.ortiz61@example.com,(750) 555-7619,60601,Chicago,IL,Silver,2025-05-24
+62,Kai,Rossi,kai.rossi62@example.com,(524) 555-2481,98101,Seattle,WA,Silver,2024-06-13
+63,Sara,Patel,sara.patel63@example.com,(852) 555-5584,98101,Seattle,WA,Gold,2024-05-11
+64,Sean,Silva,sean.silva64@example.com,,80202,Denver,CO,Silver,2023-02-16
+65,Noah,Young,noah.young65@example.com,(612) 555-2416,97201,Portland,OR,Gold,2025-05-07
+66,Ava,Adams,ava.adams66@example.com,(596) 555-4272,60601,Chicago,IL,Silver,2025-01-09
+67,Liam,Zhang,liam.zhang67@example.com,(722) 555-5552,78704,Austin,TX,Silver,2024-10-16
+68,Emma,Young,emma.young68@example.com,,33101,Miami,FL,Silver,2025-01-10
+69,Kai,Zhang,kai.zhang69@example.com,(428) 555-8623,02108,Boston,MA,Silver,2023-02-13
+70,Zoe,Zhang,zoe.zhang70@example.com,(336) 555-3215,60601,Chicago,IL,Gold,2023-06-28
+71,Ella,Ward,ella.ward71@example.com,(918) 555-1012,02108,Boston,MA,Bronze,2024-01-09
+72,Ella,Morris,ella.morris72@example.com,(730) 555-8130,98101,Seattle,WA,Silver,2023-10-07
+73,Sara,Reed,sara.reed73@example.com,(289) 555-9057,60601,Chicago,IL,Bronze,2023-12-11
+74,Nora,Diaz,nora.diaz74@example.com,(451) 555-5286,02108,Boston,MA,Gold,2025-03-23
+75,Emma,Carter,emma.carter75@example.com,(636) 555-6145,80202,Denver,CO,Silver,2023-07-13
+76,Lily,Garcia,lily.garcia76@example.com,(294) 555-4023,80202,Denver,CO,Silver,2023-09-21
+77,Cole,Jones,cole.jones77@example.com,,98101,Seattle,WA,Gold,2024-06-19
+78,Sofia,Patel,sofia.patel78@example.com,(838) 555-2900,94103,San Francisco,CA,Silver,2023-04-23
+79,Liam,Nguyen,,,85001,Phoenix,AZ,Bronze,2024-03-03
+80,Ella,Kim,ella.kim80@example.com,(723) 555-8732,98101,Seattle,WA,Gold,2023-09-07
+81,Sam,Vance,sam.vance81@example.com,(972) 555-6771,97201,Portland,OR,Bronze,2024-04-22
+82,Liam,Garcia,liam.garcia82@example.com,(724) 555-3570,78701,Austin,TX,Silver,2024-04-04
+83,Ivy,Kim,ivy.kim83@example.com,(253) 555-1429,60601,Chicago,IL,Gold,2025-05-20
+84,Liam,Reed,,(939) 555-6526,80202,Denver,CO,Gold,2023-11-03
+85,Maya,Hughes,,,98101,Seattle,WA,Bronze,2025-05-02
+86,Ava,Nguyen,,(377) 555-6281,33101,Miami,FL,Bronze,2023-11-27
+87,Mia,Hughes,mia.hughes87@example.com,(386) 555-9732,97201,Portland,OR,Bronze,2025-03-26
+88,Kai,Ortiz,kai.ortiz88@example.com,,85001,Phoenix,AZ,Gold,2023-11-29
+89,Ella,Garcia,ella.garcia89@example.com,(536) 555-5295,94103,San Francisco,CA,Gold,2024-09-23
+90,Sofia,Silva,sofia.silva90@example.com,(858) 555-5375,80202,Denver,CO,Silver,2024-02-15
+91,Owen,Patel,owen.patel91@example.com,,94103,San Francisco,CA,Silver,2025-03-27
+92,Ivy,Vance,ivy.vance92@example.com,(549) 555-1278,78701,Austin,TX,Silver,2024-08-30
+93,Ivy,Diaz,ivy.diaz93@example.com,(840) 555-1241,98101,Seattle,WA,Silver,2024-06-09
+94,Mia,Nolan,mia.nolan94@example.com,(682) 555-2526,60601,Chicago,IL,Bronze,2023-02-17
+95,Sofia,Nguyen,sofia.nguyen95@example.com,(841) 555-1598,80202,Denver,CO,Gold,2023-04-25
+96,Maya,Ortiz,maya.ortiz96@example.com,(961) 555-4143,97201,Portland,OR,Bronze,2023-07-15
+97,Ivy,Kim,ivy.kim97@example.com,(317) 555-9163,33101,Miami,FL,Silver,2023-12-23
+98,Owen,Diaz,,(810) 555-6324,78704,Austin,TX,Bronze,2024-07-20
+99,Cole,Garcia,cole.garcia99@example.com,(649) 555-2435,78701,Austin,TX,Silver,2023-02-25
+100,Noah,Reed,noah.reed100@example.com,(818) 555-1892,80202,Denver,CO,Bronze,2023-11-05
+101,Noah,Kim,noah.kim101@example.com,(230) 555-9889,78701,Austin,TX,Bronze,2023-06-09
+102,Ryan,Vance,ryan.vance102@example.com,(216) 555-8151,78701,Austin,TX,Bronze,2024-09-20
+103,Ryan,Santos,ryan.santos103@example.com,(201) 555-7320,85001,Phoenix,AZ,Gold,2024-02-28
+104,Leo,Carter,leo.carter104@example.com,(961) 555-3327,02108,Boston,MA,Silver,2024-09-03
+105,Maya,Evans,maya.evans105@example.com,(301) 555-6980,98101,Seattle,WA,Silver,2024-11-04
+106,Max,Quinn,max.quinn106@example.com,(310) 555-9130,98101,Seattle,WA,Silver,2024-07-05
+107,Cole,Patel,cole.patel107@example.com,(207) 555-4222,98101,Seattle,WA,Silver,2023-11-24
+108,Kai,Zhang,kai.zhang108@example.com,(434) 555-4713,94103,San Francisco,CA,Gold,2023-08-24
+109,Sofia,Torres,,(713) 555-3707,78704,Austin,TX,Silver,2024-08-18
+110,Ivy,Young,ivy.young110@example.com,(355) 555-7410,78701,Austin,TX,Silver,2024-10-22
+111,Emma,Morris,emma.morris111@example.com,(272) 555-1680,85001,Phoenix,AZ,Gold,2024-12-17
+112,Ava,Hughes,,(326) 555-4549,94103,San Francisco,CA,Bronze,2023-05-20
+113,Sofia,Nolan,sofia.nolan113@example.com,(597) 555-7340,98101,Seattle,WA,Bronze,2024-09-08
+114,Sofia,Klein,sofia.klein114@example.com,,78704,Austin,TX,Gold,2023-02-12
+115,Owen,Ortiz,owen.ortiz115@example.com,(374) 555-7433,78701,Austin,TX,Bronze,2024-10-23
+116,Maya,Reed,maya.reed116@example.com,(284) 555-3110,85001,Phoenix,AZ,Bronze,2024-10-04
+117,Emma,Patel,emma.patel117@example.com,(535) 555-5723,78701,Austin,TX,Bronze,2024-02-25
+118,Emma,Lopez,emma.lopez118@example.com,(471) 555-4983,60601,Chicago,IL,Gold,2024-07-31
+119,Jack,Santos,jack.santos119@example.com,,97201,Portland,OR,Silver,2023-08-14
+120,Ella,Morris,ella.morris120@example.com,(693) 555-3029,94103,San Francisco,CA,Bronze,2023-04-28
+121,Ava,Carter,ava.carter121@example.com,,78701,Austin,TX,Gold,2024-08-23
+122,Sam,Klein,sam.klein122@example.com,(205) 555-2128,85001,Phoenix,AZ,Gold,2025-02-02
+123,Mia,Silva,mia.silva123@example.com,,98101,Seattle,WA,Gold,2023-12-04
+124,Maya,Garcia,maya.garcia124@example.com,(698) 555-3621,33101,Miami,FL,Bronze,2023-12-24
+125,Ava,Jones,ava.jones125@example.com,,78701,Austin,TX,Bronze,2024-03-14
+126,Sofia,Klein,sofia.klein126@example.com,(361) 555-4847,60601,Chicago,IL,Gold,2024-08-06
+127,Ava,Morris,ava.morris127@example.com,(827) 555-3115,85001,Phoenix,AZ,Gold,2024-12-14
+128,Leo,Kim,leo.kim128@example.com,(465) 555-5076,02108,Boston,MA,Gold,2024-06-29
+129,Max,Rossi,max.rossi129@example.com,,80202,Denver,CO,Silver,2025-04-11
+130,Owen,Jones,owen.jones130@example.com,(552) 555-1875,85001,Phoenix,AZ,Silver,2023-06-22
+131,Kai,Quinn,kai.quinn131@example.com,(382) 555-1652,97201,Portland,OR,Gold,2023-10-21
+132,Jack,Reed,jack.reed132@example.com,,33101,Miami,FL,Silver,2024-06-19
+133,Owen,Morris,owen.morris133@example.com,(338) 555-3092,94103,San Francisco,CA,Gold,2023-05-25
+134,Cole,Diaz,cole.diaz134@example.com,(307) 555-3018,98101,Seattle,WA,Bronze,2023-03-17
+135,Maya,Stone,maya.stone135@example.com,(970) 555-5581,98101,Seattle,WA,Gold,2024-11-25
+136,Emma,Garcia,emma.garcia136@example.com,(726) 555-3137,98101,Seattle,WA,Silver,2025-03-20
+137,Maya,Reed,maya.reed137@example.com,(317) 555-5087,33101,Miami,FL,Gold,2023-06-21
+138,Emma,Vance,emma.vance138@example.com,(857) 555-1849,98101,Seattle,WA,Silver,2025-03-31
+139,Owen,Silva,owen.silva139@example.com,(262) 555-9371,33101,Miami,FL,Gold,2024-09-08
+140,Sara,Kim,sara.kim140@example.com,(443) 555-9094,33101,Miami,FL,Gold,2025-05-09
+141,Sean,Evans,sean.evans141@example.com,(629) 555-5857,94103,San Francisco,CA,Bronze,2024-12-02
+142,Cole,Torres,cole.torres142@example.com,(555) 555-9432,94103,San Francisco,CA,Gold,2025-05-06
+143,Sofia,Garcia,,,78704,Austin,TX,Silver,2023-12-06
+144,Ivy,Morris,ivy.morris144@example.com,(412) 555-1367,60601,Chicago,IL,Bronze,2023-08-26
+145,Ana,Nolan,ana.nolan145@example.com,(812) 555-4107,02108,Boston,MA,Silver,2023-02-06
+146,Jack,Brooks,jack.brooks146@example.com,(942) 555-3335,78704,Austin,TX,Gold,2023-10-15
+147,Eli,Evans,eli.evans147@example.com,(315) 555-9169,97201,Portland,OR,Bronze,2024-08-16
+148,Maya,Reed,maya.reed148@example.com,(787) 555-6826,94103,San Francisco,CA,Bronze,2025-03-02
+149,Lily,Quinn,lily.quinn149@example.com,(563) 555-9708,33101,Miami,FL,Gold,2024-10-20
+150,Sara,Vance,sara.vance150@example.com,,98101,Seattle,WA,Silver,2023-09-21
+151,Cole,Silva,cole.silva151@example.com,(808) 555-4067,02108,Boston,MA,Gold,2023-10-18
+152,Zoe,Rossi,zoe.rossi152@example.com,(398) 555-6967,02108,Boston,MA,Bronze,2024-10-22
+153,Leo,Carter,leo.carter153@example.com,(219) 555-3844,94103,San Francisco,CA,Silver,2024-10-24
+154,Eli,Reed,eli.reed154@example.com,,02108,Boston,MA,Bronze,2024-02-14
+155,Sara,Morris,sara.morris155@example.com,(759) 555-5911,97201,Portland,OR,Gold,2023-11-24
+156,Mia,Ito,mia.ito156@example.com,,85001,Phoenix,AZ,Silver,2023-07-23
+157,Ava,Vance,ava.vance157@example.com,,78701,Austin,TX,Bronze,2024-08-16
+158,Nora,Morris,nora.morris158@example.com,(368) 555-7928,94103,San Francisco,CA,Silver,2024-10-30
+159,Mia,Lopez,mia.lopez159@example.com,(216) 555-2149,33101,Miami,FL,Gold,2025-01-22
+160,Leo,Lopez,leo.lopez160@example.com,,85001,Phoenix,AZ,Bronze,2025-05-16
+161,Nora,Lopez,nora.lopez161@example.com,,97201,Portland,OR,Silver,2023-07-14
+162,Eli,Klein,eli.klein162@example.com,(204) 555-5979,98101,Seattle,WA,Silver,2024-03-30
+163,Owen,Reed,owen.reed163@example.com,,78701,Austin,TX,Silver,2024-03-30
+164,Ana,Rossi,ana.rossi164@example.com,(640) 555-1197,60601,Chicago,IL,Silver,2023-06-08
+165,Ava,Vance,ava.vance165@example.com,,97201,Portland,OR,Gold,2023-03-01
+166,Jack,Lopez,jack.lopez166@example.com,(399) 555-8373,97201,Portland,OR,Gold,2025-03-16
+167,Cole,Patel,cole.patel167@example.com,(600) 555-1634,80202,Denver,CO,Silver,2023-07-13
+168,Sean,Haddad,sean.haddad168@example.com,,85001,Phoenix,AZ,Gold,2023-04-14
+169,Sofia,Ortiz,sofia.ortiz169@example.com,(557) 555-5286,60601,Chicago,IL,Gold,2025-01-28
+170,Kai,Reed,kai.reed170@example.com,(737) 555-1008,02108,Boston,MA,Bronze,2024-05-05
+171,Cole,Stone,cole.stone171@example.com,(905) 555-4349,94103,San Francisco,CA,Bronze,2024-12-19
+172,Sofia,Kim,sofia.kim172@example.com,(213) 555-3081,78701,Austin,TX,Silver,2025-04-01
+173,Mia,Quinn,mia.quinn173@example.com,(645) 555-6352,98101,Seattle,WA,Silver,2023-12-16
+174,Eli,Evans,eli.evans174@example.com,(833) 555-5540,94103,San Francisco,CA,Silver,2024-08-23
+175,Sean,Young,sean.young175@example.com,(209) 555-6441,98101,Seattle,WA,Bronze,2023-08-18
+176,Ivy,Haddad,,(213) 555-7966,60601,Chicago,IL,Bronze,2025-03-26
+177,Leo,Silva,leo.silva177@example.com,,78704,Austin,TX,Bronze,2025-03-13
+178,Mia,Garcia,,(760) 555-1925,78701,Austin,TX,Silver,2025-04-07
+179,Owen,Santos,owen.santos179@example.com,(357) 555-9445,85001,Phoenix,AZ,Silver,2023-01-14
+180,Mia,Nguyen,mia.nguyen180@example.com,(208) 555-3342,80202,Denver,CO,Bronze,2024-12-11
+181,Ella,Ortiz,ella.ortiz181@example.com,(463) 555-7638,33101,Miami,FL,Bronze,2024-10-07
+182,Sofia,Nguyen,sofia.nguyen182@example.com,,98101,Seattle,WA,Gold,2023-12-13
+183,Lily,Foster,lily.foster183@example.com,(911) 555-8673,02108,Boston,MA,Gold,2024-07-18
+184,Ivy,Nolan,ivy.nolan184@example.com,(492) 555-9843,97201,Portland,OR,Silver,2024-03-12
+185,Ivy,Lopez,ivy.lopez185@example.com,(361) 555-6928,85001,Phoenix,AZ,Gold,2024-12-29
+186,Leo,Patel,,(892) 555-1593,97201,Portland,OR,Silver,2024-08-09
+187,Mia,Lopez,mia.lopez187@example.com,,02108,Boston,MA,Gold,2024-01-19
+188,Zoe,Lopez,,(366) 555-6545,85001,Phoenix,AZ,Silver,2024-07-08
+189,Maya,Vance,maya.vance189@example.com,(371) 555-6068,97201,Portland,OR,Gold,2024-12-17
+190,Leo,Morris,leo.morris190@example.com,(242) 555-6068,60601,Chicago,IL,Bronze,2023-11-16
+191,Sean,Lopez,sean.lopez191@example.com,(501) 555-8538,78704,Austin,TX,Gold,2023-06-09
+192,Nora,Patel,nora.patel192@example.com,(581) 555-7998,94103,San Francisco,CA,Bronze,2023-01-09
+193,Sean,Lopez,sean.lopez193@example.com,(882) 555-4834,78704,Austin,TX,Silver,2023-09-07
+194,Ana,Stone,ana.stone194@example.com,(904) 555-4606,94103,San Francisco,CA,Silver,2023-02-25
+195,Maya,Brooks,maya.brooks195@example.com,(353) 555-5972,97201,Portland,OR,Silver,2024-01-16
+196,Lily,Evans,lily.evans196@example.com,(666) 555-8346,78701,Austin,TX,Silver,2023-07-20
+197,Lily,Morris,lily.morris197@example.com,(215) 555-3722,78701,Austin,TX,Bronze,2024-10-27
+198,Max,Diaz,max.diaz198@example.com,(511) 555-1955,60601,Chicago,IL,Silver,2025-01-20
+199,Lily,Lopez,lily.lopez199@example.com,,60601,Chicago,IL,Silver,2024-11-14
+200,Zoe,Foster,zoe.foster200@example.com,(314) 555-5790,98101,Seattle,WA,Silver,2023-05-30

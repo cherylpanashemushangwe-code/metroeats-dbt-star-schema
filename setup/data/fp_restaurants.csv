@@ -1,0 +1,43 @@
+restaurant_id,restaurant_name,cuisine,zip,city,state,commission_rate,is_active
+1,Nonna's Kitchen,Pizza,78704,Austin,TX,0.15,1
+2,Sakura House,Sushi,78704,Austin,TX,0.15,1
+3,Patty Palace,Burgers,33101,Miami,FL,0.18,0
+4,Bangkok Bites,Thai,85001,Phoenix,AZ,0.15,1
+5,El Toro,Mexican,60601,Chicago,IL,0.18,1
+6,Spice Route,Indian,78704,Austin,TX,0.12,0
+7,Green Fork,Vegan,97201,Portland,OR,0.15,0
+8,Smoke Stack,BBQ,33101,Miami,FL,0.15,1
+9,Noodle Bar,Ramen,80202,Denver,CO,0.15,0
+10,Leafy Co,Salads,98101,Seattle,WA,0.18,0
+11,Nonna's Kitchen #2,Pizza,33101,Miami,FL,0.18,1
+12,Sakura House #2,Sushi,80202,Denver,CO,0.15,0
+13,Patty Palace #2,Burgers,78704,Austin,TX,0.15,1
+14,Bangkok Bites #2,Thai,85001,Phoenix,AZ,0.18,1
+15,El Toro #2,Mexican,78704,Austin,TX,0.15,1
+16,Spice Route #2,Indian,85001,Phoenix,AZ,0.2,1
+17,Green Fork #2,Vegan,98101,Seattle,WA,0.12,1
+18,Smoke Stack #2,BBQ,78704,Austin,TX,0.2,1
+19,Noodle Bar #2,Ramen,80202,Denver,CO,0.18,1
+20,Leafy Co #3,Salads,33101,Miami,FL,0.12,1
+21,Nonna's Kitchen #3,Pizza,02108,Boston,MA,0.12,1
+22,Sakura House #3,Sushi,80202,Denver,CO,0.12,0
+23,Patty Palace #3,Burgers,85001,Phoenix,AZ,0.12,0
+24,Bangkok Bites #3,Thai,78704,Austin,TX,0.15,1
+25,El Toro #3,Mexican,80202,Denver,CO,0.2,1
+26,Spice Route #3,Indian,78701,Austin,TX,0.18,1
+27,Green Fork #3,Vegan,60601,Chicago,IL,0.15,1
+28,Smoke Stack #3,BBQ,98101,Seattle,WA,0.2,1
+29,Noodle Bar #3,Ramen,02108,Boston,MA,0.12,1
+30,Leafy Co #4,Salads,94103,San Francisco,CA,0.12,1
+31,Nonna's Kitchen #4,Pizza,85001,Phoenix,AZ,0.18,0
+32,Sakura House #4,Sushi,97201,Portland,OR,0.18,1
+33,Patty Palace #4,Burgers,02108,Boston,MA,0.12,1
+34,Bangkok Bites #4,Thai,94103,San Francisco,CA,0.2,1
+35,El Toro #4,Mexican,02108,Boston,MA,0.12,0
+36,Spice Route #4,Indian,60601,Chicago,IL,0.12,1
+37,Green Fork #4,Vegan,78701,Austin,TX,0.12,1
+38,Smoke Stack #4,BBQ,78701,Austin,TX,0.12,0
+39,Noodle Bar #4,Ramen,85001,Phoenix,AZ,0.2,1
+40,Leafy Co #5,Salads,85001,Phoenix,AZ,0.12,1
+41,nonna's kitchen ,Pizza,78701,Austin,TX,0.15,1
+42,SAKURA HOUSE,sushi,98101,Seattle,WA,0.15,1

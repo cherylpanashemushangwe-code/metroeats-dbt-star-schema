@@ -6,3 +6,9 @@ logs/
 !package-lock.json
 profiles.yml
 .venv/
+# Table schemas for the BigQuery console are not secrets, so they stay in the repo
+!setup/schemas/*.json
+# Power BI project: keep the report and model definition, skip local cache and settings
+!dashboard/**/*.json
+dashboard/**/.pbi/cache.abf
+dashboard/**/.pbi/localSettings.json

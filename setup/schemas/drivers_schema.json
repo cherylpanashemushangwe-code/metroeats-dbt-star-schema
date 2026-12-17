@@ -1,0 +1,8 @@
+[
+  {"name": "driver_id", "type": "INTEGER", "mode": "NULLABLE"},
+  {"name": "driver_name", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "vehicle_type", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "region", "type": "STRING", "mode": "NULLABLE"},
+  {"name": "hire_date", "type": "DATE", "mode": "NULLABLE"},
+  {"name": "status", "type": "STRING", "mode": "NULLABLE"}
+]

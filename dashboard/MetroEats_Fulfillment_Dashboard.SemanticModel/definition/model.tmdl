@@ -1,0 +1,40 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_customer","dim_date","dim_driver","dim_item","dim_restaurant","fct_order","dim_time","fct_order_line","_Measures"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_customer
+ref table DateTableTemplate_a41efac5-e8b2-4de6-bb7d-d6b351a95f4d
+ref table LocalDateTable_6f779ed1-8ad9-4c3f-9915-4974ddaf10cf
+ref table LocalDateTable_fe8d8271-ab9f-4b32-86e4-883984a8a004
+ref table dim_date
+ref table LocalDateTable_58d83780-86ed-4278-b306-0a5987b9cd4d
+ref table LocalDateTable_e538cd3f-ece7-4ed1-b38d-98a3692f0d6d
+ref table dim_driver
+ref table LocalDateTable_06b0df6f-d87f-492d-8be6-49cfe99a0ef6
+ref table LocalDateTable_27aafa41-9f5e-45bd-abf0-853cb0d69de9
+ref table LocalDateTable_85bbc3a7-4b9f-4c19-bcb8-b495b96dd21a
+ref table LocalDateTable_29da6612-657f-4feb-93c5-9d20672a5481
+ref table dim_item
+ref table LocalDateTable_fbfbb93d-9ac8-4b63-b6ef-a3bf1e50d3c3
+ref table dim_restaurant
+ref table LocalDateTable_70d92496-2b51-45f2-bfbf-245c6604e371
+ref table fct_order
+ref table LocalDateTable_747a197a-a534-4e27-bcb9-9a10615f64eb
+ref table dim_time
+ref table fct_order_line
+ref table LocalDateTable_2c16e4db-c2a4-4912-9323-97c2a6df99ea
+ref table _Measures
+
+ref cultureInfo en-US
+

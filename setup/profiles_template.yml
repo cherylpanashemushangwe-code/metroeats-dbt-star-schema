@@ -1,0 +1,15 @@
+# Copy this file to ~/.dbt/profiles.yml (on Windows: C:\Users\<you>\.dbt\profiles.yml).
+# It is not part of the repo on purpose: it points at your private service account key.
+metroeats:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: your-gcp-project-id        # the Google Cloud project that holds the metroeats dataset
+      dataset: metroeats_dw               # dbt creates this dataset and builds the star here
+      keyfile: C:/Users/<you>/.dbt/metroeats-dbt-key.json
+      location: us-central1               # must match the location of the metroeats dataset
+      threads: 4
+      job_execution_timeout_seconds: 300
+      priority: interactive

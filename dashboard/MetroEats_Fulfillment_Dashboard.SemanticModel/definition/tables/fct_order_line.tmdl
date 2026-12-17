@@ -1,0 +1,193 @@
+table fct_order_line
+	lineageTag: 03291746-c05c-4497-975b-7287c13a0e45
+
+	column order_line_id
+		dataType: string
+		lineageTag: d76e9d8f-015b-423d-8cda-1b7fb1941d67
+		summarizeBy: none
+		sourceColumn: order_line_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 5d098978-78c0-4fde-b25f-639f7eeb71fc
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_no
+		dataType: int64
+		formatString: 0
+		lineageTag: 9fcd5fc9-3ee0-4e68-abcf-d0b7519d697f
+		summarizeBy: sum
+		sourceColumn: line_no
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 25d4b777-89c6-4a32-a62e-94a5376f857a
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d9fa0bfd-3c12-4d80-91c4-e94270c7041f
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9604e538-f4f4-412b-abb4-8d0e2407f316
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column restaurant_key
+		dataType: int64
+		formatString: 0
+		lineageTag: d6cd237a-2fae-4e48-94ee-019388317b83
+		summarizeBy: none
+		sourceColumn: restaurant_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ef8f6da-31a1-463a-9a73-7c51b3414d1d
+		summarizeBy: none
+		sourceColumn: item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 3174e867-1630-4de9-89dd-81719834d97c
+		summarizeBy: none
+		sourceColumn: driver_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 4a05d5a3-7661-496f-b0bc-5dcef097f1b6
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 9891b08c-23c0-457d-be21-2201ba76a1bc
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9b4ce728-e3fe-4368-afb5-b1910384ac8d
+		summarizeBy: none
+		sourceColumn: order_datetime
+
+		variation Variation
+			isDefault
+			relationship: 5f29f5ec-3c3d-4fbc-8f5b-f82874d77585
+			defaultHierarchy: LocalDateTable_2c16e4db-c2a4-4912-9323-97c2a6df99ea.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column unit_price
+		dataType: double
+		lineageTag: abd3b2b1-b31d-4a1c-a8e2-2d5032f91586
+		summarizeBy: sum
+		sourceColumn: unit_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: d0de4bae-6247-4119-a905-e79f3beb518b
+		summarizeBy: sum
+		sourceColumn: quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_quantity_missing
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b244e6b1-540f-4394-a3eb-75d8d0b3015a
+		summarizeBy: none
+		sourceColumn: is_quantity_missing
+
+		annotation SummarizationSetBy = Automatic
+
+	column gross_amount
+		dataType: double
+		lineageTag: 3d9975d8-1918-4fd8-b14f-fd2633e6025f
+		summarizeBy: sum
+		sourceColumn: gross_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column discount_amount
+		dataType: double
+		lineageTag: 7027f3ba-95d2-4d66-a987-ed1688ca4fff
+		summarizeBy: sum
+		sourceColumn: discount_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_amount
+		dataType: double
+		lineageTag: fff2d04c-2376-410a-8ef3-c1114ff942cc
+		summarizeBy: sum
+		sourceColumn: net_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column line_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 8018eae9-4df3-41cf-bbcd-c12f3b376b15
+		summarizeBy: sum
+		sourceColumn: line_count
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_order_line = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"normalization-lab_Database" = Source{[Name="normalization-lab",Kind="Database"]}[Data],
+				    metroeats_dw_Schema = #"normalization-lab_Database"{[Name="metroeats_dw",Kind="Schema"]}[Data],
+				    fct_order_line_Table = metroeats_dw_Schema{[Name="fct_order_line",Kind="Table"]}[Data]
+				in
+				    fct_order_line_Table
+
+	annotation PBI_ResultType = Table
+

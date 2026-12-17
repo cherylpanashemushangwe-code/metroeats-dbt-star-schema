@@ -1,0 +1,87 @@
+table _Measures
+	lineageTag: 4a0c9ca0-e9bc-48d5-b3c0-d7711e696712
+
+	measure 'Delivered Orders' = CALCULATE ( COUNTROWS ( fct_order ), fct_order[order_status] = "Delivered" )
+		formatString: #,0
+		lineageTag: 9c9e7c91-40aa-45f7-a3e9-244e09944062
+
+	measure 'Delivered Net Revenue' = CALCULATE ( SUM ( fct_order_line[net_amount] ), fct_order_line[order_status] = "Delivered" )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 87e91cba-432a-4030-8ce3-900a0d25226f
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Total Tips' = SUM ( fct_order[tip_amount] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 18596342-ff87-4824-a4a2-55e43a0a71d4
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Lines Missing Quantity' = CALCULATE ( COUNTROWS ( fct_order_line ), fct_order_line[is_quantity_missing] = TRUE () )
+		formatString: #,0
+		lineageTag: 8f07e109-a646-4030-b652-7c554f02b2de
+
+	measure 'Avg Order Value' = DIVIDE ( [Delivered Net Revenue], [Delivered Orders] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: dbd2ce63-5baa-4c16-a4a0-f2339a4840a2
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Cancellation Rate' = DIVIDE ( CALCULATE ( COUNTROWS ( fct_order ), fct_order[order_status] = "Cancelled" ), COUNTROWS ( fct_order ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e4c695eb-f17d-42b0-9aff-baadf50d9eb9
+
+	measure 'Share of City Revenue' = DIVIDE ( [Delivered Net Revenue], CALCULATE ( [Delivered Net Revenue], REMOVEFILTERS ( dim_restaurant ), VALUES ( dim_restaurant[city] ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 56a71f24-d901-40ab-9729-2a47ee85fb3a
+
+	measure 'Share by Drivers Inactive Today' = DIVIDE ( CALCULATE ( [Delivered Orders], dim_driver[status] = "Inactive" ), [Delivered Orders] )
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 0f3e989d-10e4-4871-82f2-21dc3fcdf189
+
+	measure 'Active Drivers Today' = CALCULATE ( DISTINCTCOUNT ( dim_driver[driver_id] ), dim_driver[is_current] = TRUE (), dim_driver[status] = "Active" )
+		formatString: #,0
+		lineageTag: 2b811f89-d7e0-40a5-92fa-b17df25722f8
+
+	measure 'Delivered Orders per Active Driver' = DIVIDE ( [Delivered Orders], [Active Drivers Today] )
+		formatString: #,0.0
+		lineageTag: 63cfd567-eba1-4b89-be31-caaebec77687
+
+	measure 'Customers Ordering' = CALCULATE ( DISTINCTCOUNT ( fct_order[customer_key] ), fct_order[order_status] = "Delivered" )
+		formatString: #,0
+		lineageTag: 2cb4ecd9-7bd2-4388-b3c8-35439fb96b3e
+
+	measure 'Revenue per Customer' = DIVIDE ( [Delivered Net Revenue], [Customers Ordering] )
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: f978bae2-091b-4c7d-be60-f3bec93100df
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Avg Days Between Orders' = AVERAGE ( fct_order[Days Since Prev Order] )
+		formatString: 0.0
+		lineageTag: f89d5787-5724-43f2-b87a-9a86a4fae06e
+
+	measure 'Median Days Between Orders' = MEDIAN ( fct_order[Days Since Prev Order] )
+		formatString: 0.0
+		lineageTag: 1113893c-6b64-424a-a08a-98e1e47db325
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: cd566a83-438e-457d-8322-d42b6197684c
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

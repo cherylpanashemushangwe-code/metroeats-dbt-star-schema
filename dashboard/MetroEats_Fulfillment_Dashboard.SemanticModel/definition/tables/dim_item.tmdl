@@ -1,0 +1,89 @@
+table dim_item
+	lineageTag: 83ff258c-7b30-4f66-a049-c2d56154e7e2
+
+	column item_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ef7663ce-e170-4953-89d4-2545b1a50e2a
+		summarizeBy: none
+		sourceColumn: item_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_id
+		dataType: int64
+		formatString: 0
+		lineageTag: ba9722f2-171a-4f7c-9745-a9f2d85acd20
+		summarizeBy: sum
+		sourceColumn: item_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_name
+		dataType: string
+		lineageTag: 4e1f930e-3077-4ae1-aa1f-c6602df6ffb3
+		summarizeBy: none
+		sourceColumn: item_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_category
+		dataType: string
+		lineageTag: a217469a-07c5-450e-94e8-b2c243c23ce9
+		summarizeBy: none
+		sourceColumn: item_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column base_price
+		dataType: double
+		lineageTag: b3c73f52-6196-4345-b94e-477f9a1584f9
+		summarizeBy: sum
+		sourceColumn: base_price
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column price_band
+		dataType: string
+		lineageTag: 8777efcf-95a4-4bce-9df6-13424594a527
+		summarizeBy: none
+		sourceColumn: price_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_beverage
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b8ea1f2a-ffe8-43c1-ae80-074dc9e2b349
+		summarizeBy: none
+		sourceColumn: is_beverage
+
+		annotation SummarizationSetBy = Automatic
+
+	column row_updated_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 46eb2c5f-af4e-4315-93fe-478efa2e1fd6
+		summarizeBy: none
+		sourceColumn: row_updated_at
+
+		variation Variation
+			isDefault
+			relationship: 28022278-8fdd-4007-8e38-ac51990e346f
+			defaultHierarchy: LocalDateTable_fbfbb93d-9ac8-4b63-b6ef-a3bf1e50d3c3.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_item = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"normalization-lab_Database" = Source{[Name="normalization-lab",Kind="Database"]}[Data],
+				    metroeats_dw_Schema = #"normalization-lab_Database"{[Name="metroeats_dw",Kind="Schema"]}[Data],
+				    dim_item_Table = metroeats_dw_Schema{[Name="dim_item",Kind="Table"]}[Data]
+				in
+				    dim_item_Table
+

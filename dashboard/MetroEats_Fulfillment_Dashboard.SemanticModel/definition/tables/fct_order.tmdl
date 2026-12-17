@@ -1,0 +1,163 @@
+table fct_order
+	lineageTag: fb8a6187-d89b-4fd0-84cd-e3a5b1cd8daf
+
+	column order_id
+		dataType: int64
+		formatString: 0
+		lineageTag: e67db42b-1737-4546-9943-aeb549c10c70
+		summarizeBy: sum
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: af3ce235-f321-43a5-b8a9-b79a52dc2a1b
+		summarizeBy: none
+		sourceColumn: date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column time_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 59f592f2-7129-4444-87a0-cbfbeb3d9363
+		summarizeBy: none
+		sourceColumn: time_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: e532fd0f-1055-4356-bc15-0ddf2cfb1121
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column restaurant_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ae4c379e-54ee-46eb-923a-0d43ae36d0ac
+		summarizeBy: none
+		sourceColumn: restaurant_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column driver_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a4d7052-75bc-47b3-8617-f63c77f0ea86
+		summarizeBy: none
+		sourceColumn: driver_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: 6a4264ca-1295-4d2a-8877-18c73980d30d
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column payment_method
+		dataType: string
+		lineageTag: 8d830055-73c6-49b5-ac58-ba6b849e74ff
+		summarizeBy: none
+		sourceColumn: payment_method
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_datetime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: dee9666b-c5f6-42fa-81a5-2d34e231e056
+		summarizeBy: none
+		sourceColumn: order_datetime
+
+		variation Variation
+			isDefault
+			relationship: ef5ef98e-27d8-4fc1-b88c-73adfb0457c4
+			defaultHierarchy: LocalDateTable_747a197a-a534-4e27-bcb9-9a10615f64eb.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column line_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 929690ad-63cc-4c3b-82a9-d11d9e3fb413
+		summarizeBy: sum
+		sourceColumn: line_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column missing_quantity_line_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f11c96d-5e1d-4e9c-a95f-12285ce67da7
+		summarizeBy: sum
+		sourceColumn: missing_quantity_line_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 4cc5b407-ae0f-4a97-9a69-06f5e8ffdae4
+		summarizeBy: sum
+		sourceColumn: item_quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_net_amount
+		dataType: double
+		lineageTag: 46e75bdc-0b03-4cb3-9581-fb35fdde43d0
+		summarizeBy: sum
+		sourceColumn: order_net_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tip_amount
+		dataType: double
+		lineageTag: be4c5c8f-2732-4f4c-9bed-d4fca02834c5
+		summarizeBy: sum
+		sourceColumn: tip_amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_tip_recorded
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: cf8ccb0a-4e8e-4c6c-9dae-1b6eae9e11cc
+		summarizeBy: none
+		sourceColumn: is_tip_recorded
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days Since Prev Order' = VAR cust = fct_order[customer_key] VAR this_time = fct_order[order_datetime] VAR prev_time = CALCULATE ( MAX ( fct_order[order_datetime] ), FILTER ( ALL ( fct_order ), fct_order[customer_key] = cust && fct_order[order_status] = "Delivered" && fct_order[order_datetime] < this_time ) ) RETURN IF ( fct_order[order_status] = "Delivered" && NOT ISBLANK ( prev_time ), DATEDIFF ( prev_time, this_time, DAY ) )
+		formatString: 0
+		lineageTag: 35a916b4-26ed-4f3b-8faf-24f1e66439e4
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fct_order = m
+		mode: import
+		source =
+				let
+				    Source = GoogleBigQuery.Database([Implementation="2.0"]),
+				    #"normalization-lab_Database" = Source{[Name="normalization-lab",Kind="Database"]}[Data],
+				    metroeats_dw_Schema = #"normalization-lab_Database"{[Name="metroeats_dw",Kind="Schema"]}[Data],
+				    fct_order_Table = metroeats_dw_Schema{[Name="fct_order",Kind="Table"]}[Data]
+				in
+				    fct_order_Table
+
+	annotation PBI_ResultType = Table
+

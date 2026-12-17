@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Mushangwe Cheryl Final Project ALY6600"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "dffe7a79-8554-4293-bb9d-9772d6decc43"
+  }
+}

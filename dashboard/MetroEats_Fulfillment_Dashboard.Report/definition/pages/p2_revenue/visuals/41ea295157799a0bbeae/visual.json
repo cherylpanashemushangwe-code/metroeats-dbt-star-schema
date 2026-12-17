@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "41ea295157799a0bbeae",
+  "position": {
+    "x": 446.7,
+    "y": 616.7,
+    "z": 13,
+    "height": 83.3,
+    "width": 813.3,
+    "tabOrder": 13
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "So what: revenue leans on a few cuisines, and some cities depend on one restaurant (Spice Route #4 holds about 41% of Chicago). Next: can the driver network keep up if demand grows?",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#605E5C"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
